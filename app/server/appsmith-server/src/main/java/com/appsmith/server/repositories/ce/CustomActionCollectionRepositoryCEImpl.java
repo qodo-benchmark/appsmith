@@ -92,6 +92,9 @@ public class CustomActionCollectionRepositoryCEImpl extends BaseAppsmithReposito
 
     @Override
     public Flux<ActionCollection> findAllByIds(List<String> ids, AclPermission permission) {
+        if (ids == null || ids.isEmpty()) {
+            return Flux.empty();
+        }
         BridgeQuery<ActionCollection> idCriteria = Bridge.in(FieldName.ID, ids);
         return queryBuilder().criteria(idCriteria).permission(permission).all();
     }

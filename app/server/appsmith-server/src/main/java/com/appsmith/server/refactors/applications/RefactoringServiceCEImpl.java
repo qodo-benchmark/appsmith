@@ -146,11 +146,6 @@ public class RefactoringServiceCEImpl implements RefactoringServiceCE {
         // Make sure to retrieve correct page id for branched page
         String contextId = getBranchedContextId(refactorEntityNameDTO);
 
-        // For contexts other than PAGE, skip context DTO fetching
-        if (!CreatorContextType.PAGE.equals(refactorEntityNameDTO.getContextType())) {
-            return continueRefactorFlow(refactorEntityNameDTO, service, contextId);
-        }
-
         // Pre-fetch context data once and populate cache to avoid redundant fetches
         return contextLayoutRefactorResolver
                 .getContextLayoutRefactorHelper(refactorEntityNameDTO.getContextType())
@@ -208,10 +203,8 @@ public class RefactoringServiceCEImpl implements RefactoringServiceCE {
         refactorEntityNameDTO.setPageId(branchedContextId);
 
         // Use cached applicationId directly - no database call needed!
-        if (refactorEntityNameDTO.hasCachedApplicationId()) {
-            analyticsProperties.put(FieldName.APPLICATION_ID, refactorEntityNameDTO.getCachedApplicationId());
-            analyticsProperties.put(FieldName.PAGE_ID, refactorEntityNameDTO.getPageId());
-        }
+        analyticsProperties.put(FieldName.APPLICATION_ID, refactorEntityNameDTO.getCachedApplicationId());
+        analyticsProperties.put(FieldName.PAGE_ID, refactorEntityNameDTO.getPageId());
         return Mono.just(analyticsProperties);
     }
 

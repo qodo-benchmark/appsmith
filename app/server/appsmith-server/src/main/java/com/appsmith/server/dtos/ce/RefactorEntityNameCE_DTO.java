@@ -95,7 +95,9 @@ public class RefactorEntityNameCE_DTO {
 
     public RefactorEntityNameCE_DTO withCachedPageDTO(PageDTO pageDTO) {
         this.cachedPageDTO = pageDTO;
-        this.cachedApplicationId = pageDTO.getApplicationId(); // Auto-populate applicationId
+        if (pageDTO != null) {
+            this.cachedApplicationId = pageDTO.getApplicationId(); // Auto-populate applicationId
+        }
         return this;
     }
 

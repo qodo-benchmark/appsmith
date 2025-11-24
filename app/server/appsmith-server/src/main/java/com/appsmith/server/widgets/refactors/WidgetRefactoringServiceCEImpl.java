@@ -161,11 +161,11 @@ public class WidgetRefactoringServiceCEImpl implements EntityRefactoringServiceC
 
     private Flux<String> extractWidgetNamesFromPageDTO(PageDTO pageDTO, String layoutId) {
         List<Layout> layouts = pageDTO.getLayouts();
-        if (layouts == null) {
+        if (layouts == null || layouts.isEmpty()) {
             return Flux.empty();
         }
         for (Layout layout : layouts) {
-            if (layoutId.equals(layout.getId())) {
+            if (layout != null && layoutId.equals(layout.getId())) {
                 if (layout.getWidgetNames() != null && !layout.getWidgetNames().isEmpty()) {
                     return Flux.fromIterable(layout.getWidgetNames());
                 }

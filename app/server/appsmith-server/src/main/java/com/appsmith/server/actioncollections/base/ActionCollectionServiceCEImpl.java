@@ -646,9 +646,7 @@ public class ActionCollectionServiceCEImpl extends BaseService<ActionCollectionR
         }
 
         // Set git sync IDs for action collections that don't have them
-        actionCollectionList.stream()
-                .filter(actionCollection -> actionCollection.getGitSyncId() == null)
-                .forEach(this::setGitSyncIdInActionCollection);
+        actionCollectionList.forEach(this::setGitSyncIdInActionCollection);
 
         return repository.bulkUpdate(actionCollectionList);
     }

@@ -61,9 +61,6 @@ public class PageLayoutRefactoringServiceImpl implements ContextLayoutRefactorin
             PageDTO pageDTO = refactorEntityNameDTO.getCachedPageDTO();
             String applicationId = pageDTO.getApplicationId();
 
-            // Set the page DTO in meta for other services to use
-            refactoringMetaDTO.setPageDTOMono(Mono.just(pageDTO));
-
             return getEvaluationVersionMono(applicationId).map(evaluationVersion -> {
                 // Cache the evaluation version for future use
                 refactorEntityNameDTO.withCachedEvaluationVersion(evaluationVersion);

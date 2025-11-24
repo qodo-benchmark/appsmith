@@ -445,7 +445,7 @@ public class NewActionServiceCEImpl extends BaseService<NewActionRepository, New
         }
 
         // Set git sync IDs for actions that don't have them
-        newActionList.stream().filter(action -> action.getGitSyncId() == null).forEach(this::setGitSyncIdInNewAction);
+        newActionList.forEach(this::setGitSyncIdInNewAction);
 
         return repository.bulkUpdate(newActionList);
     }
