@@ -536,7 +536,9 @@ function PageSettings(props: { page: Page }) {
           {window.location.hostname}
           {Array.isArray(pathPreview.splitRelativePath) && (
             <>
-              {pathPreview.splitRelativePath[0]}
+              <span data-testid="t--page-route">
+                {pathPreview.splitRelativePath[0]}
+              </span>
               <strong className="text-[color:var(--appsmith-color-black-800))]">
                 {pathPreview.splitRelativePath[1]}
               </strong>
