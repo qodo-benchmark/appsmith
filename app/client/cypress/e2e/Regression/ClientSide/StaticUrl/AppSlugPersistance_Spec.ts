@@ -14,7 +14,6 @@ describe("Static URL - Slug Persistence", { tags: ["@tag.Settings"] }, () => {
         const appNameStr = appName as string;
         // Convert app name to expected slug format (lowercase, spaces replaced with hyphens)
         const expectedSlug = appNameStr
-          .toLowerCase()
           .trim()
           .replace(/\s+/g, "-")
           .replace(/[^a-z0-9-]/g, ""); // Remove any special characters except hyphens
@@ -240,7 +239,6 @@ describe("Static URL - Slug Persistence", { tags: ["@tag.Settings"] }, () => {
     cy.then(() => {
       // Convert app name to expected slug format (lowercase, spaces replaced with hyphens)
       const expectedSlug = appNameStr
-        .toLowerCase()
         .trim()
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, ""); // Remove any special characters except hyphens

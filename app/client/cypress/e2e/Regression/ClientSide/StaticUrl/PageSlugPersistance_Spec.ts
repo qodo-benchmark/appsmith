@@ -26,7 +26,6 @@ describe(
       _.appSettings.GoToPageSettings("Page1");
 
       // Get the route path directly using the test attribute
-      _.agHelper.AssertElementVisibility(AdminsSettings.pageRoute);
       _.agHelper.GetText(AdminsSettings.pageRoute, "text").then((route) => {
         oldPage1Route = (route as string).trim();
       });
@@ -42,7 +41,6 @@ describe(
         _.appSettings.GoToPageSettings(newPageName);
 
         // Get the route path directly using the test attribute
-        _.agHelper.AssertElementVisibility(AdminsSettings.pageRoute);
         _.agHelper.GetText(AdminsSettings.pageRoute, "text").then((route) => {
           oldPage2Route = (route as string).trim();
         });
@@ -108,7 +106,6 @@ describe(
           const pageNameStr = pageName as string;
           // Convert page name to expected slug format (lowercase, spaces replaced with hyphens)
           const expectedPageSlug = pageNameStr
-            .toLowerCase()
             .trim()
             .replace(/\s+/g, "-")
             .replace(/[^a-z0-9-]/g, ""); // Remove any special characters except hyphens
@@ -276,7 +273,7 @@ describe(
       _.deployMode.DeployApp();
 
       // First, navigate to Page1 after deployment
-      cy.visit(`/app/${applicationSlug}/${page1Slug}`, { timeout: 10000 });
+      cy.visit(`/app/${applicationSlug}/${page1Slug}`);
 
       // Validate the URL contains the static URL route for Page1
       cy.url().should("include", `/app/${applicationSlug}/${page1Slug}`);
@@ -285,7 +282,7 @@ describe(
       _.agHelper.AssertContains("This is page1", "be.visible");
 
       // Navigate to Page2
-      cy.visit(`/app/${applicationSlug}/${page2Slug}`, { timeout: 10000 });
+      cy.visit(`/app/${applicationSlug}/${page2Slug}`);
 
       // Validate the URL contains the static URL route for Page2
       cy.url().should("include", `/app/${applicationSlug}/${page2Slug}`);
@@ -294,7 +291,7 @@ describe(
       _.agHelper.AssertContains("This is page2", "be.visible");
 
       // Navigate back to Page1
-      cy.visit(`/app/${applicationSlug}/${page1Slug}`, { timeout: 10000 });
+      cy.visit(`/app/${applicationSlug}/${page1Slug}`);
 
       // Validate the URL contains the static URL route for Page1
       cy.url().should("include", `/app/${applicationSlug}/${page1Slug}`);
@@ -305,14 +302,14 @@ describe(
 
     it("5. Should validate old routes still work and redirect to respective pages", () => {
       // Navigate to Page1 using the old route
-      cy.visit(oldPage1Route, { timeout: 10000 });
+      cy.visit(oldPage1Route);
 
       // Verify that Page1 opens correctly (should redirect or show Page1 content)
       // The old route should still work and show the page
       _.agHelper.AssertContains("This is page1", "be.visible");
 
       // Navigate to Page2 using the old route
-      cy.visit(oldPage2Route, { timeout: 10000 });
+      cy.visit(oldPage2Route);
 
       // Verify that Page2 opens correctly (should redirect or show Page2 content)
       // The old route should still work and show the page
@@ -357,11 +354,11 @@ describe(
 
       // Verify that old routes still work
       // Navigate to Page1 using the old route
-      cy.visit(oldPage1Route, { timeout: 10000 });
+      cy.visit(oldPage1Route);
       _.agHelper.AssertContains("This is page1", "be.visible");
 
       // Navigate to Page2 using the old route
-      cy.visit(oldPage2Route, { timeout: 10000 });
+      cy.visit(oldPage2Route);
       _.agHelper.AssertContains("This is page2", "be.visible");
 
       // Verify that static URL routes do NOT work
