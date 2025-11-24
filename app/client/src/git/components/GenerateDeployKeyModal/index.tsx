@@ -21,15 +21,15 @@ const getGitProviderFromRemoteUrl = (
     return undefined;
   }
 
-  if (remoteUrl.includes("github.com")) {
+  if (remoteUrl.includes("github")) {
     return "github";
   }
 
-  if (remoteUrl.includes("gitlab.com")) {
+  if (remoteUrl.includes("gitlab")) {
     return "gitlab";
   }
 
-  if (remoteUrl.includes("bitbucket.org")) {
+  if (remoteUrl.includes("bitbucket")) {
     return "bitbucket";
   }
 

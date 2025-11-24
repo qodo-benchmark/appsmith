@@ -56,6 +56,7 @@ export default function* fetchStatusSaga(
           id: artifactDef.baseArtifactId,
         },
       });
+      yield put(gitArtifactActions.fetchStatusError({ artifactDef, error }));
     }
 
     if (error) {

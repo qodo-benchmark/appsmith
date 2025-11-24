@@ -40,7 +40,6 @@ export const updateGeneratedSSHKeyErrorAction = (
 export const resetUpdateGeneratedSSHKeyAction = (
   state: GitGlobalReduxState,
 ) => {
-  state.updateGeneratedSSHKey.loading = false;
   state.updateGeneratedSSHKey.error = null;
 
   return state;

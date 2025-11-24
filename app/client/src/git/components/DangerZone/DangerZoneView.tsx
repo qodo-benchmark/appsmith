@@ -157,6 +157,7 @@ function DangerZoneView({
             kind="error"
             onClick={handleOpenGenerateDeployKeyModal}
             size="md"
+            isLoading={isFetchMetadataLoading}
           >
             {createMessage(GENERATE_DEPLOY_KEY_BTN)}
           </Button>

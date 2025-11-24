@@ -9,7 +9,7 @@ export default function GitEntityLink(props: EntityLinkProps) {
 
   const onClick = useCallback(() => {
     toggleSettingsModal(true, GitSettingsTab.General);
-  }, [toggleSettingsModal]);
+  }, []);
 
   return (
     <DebuggerEntityLink

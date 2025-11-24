@@ -24,6 +24,7 @@ export function* updateGeneratedSSHKeySaga(
     const isValidResponse: boolean = yield validateResponse(response, false);
 
     if (response && isValidResponse) {
+      yield put(gitGlobalActions.updateGeneratedSSHKeySuccess());
       yield put(
         gitArtifactActions.initGitForEditor({
           artifactDef,
@@ -31,7 +32,6 @@ export function* updateGeneratedSSHKeySaga(
           skipCurrentBranchUpdate: true,
         }),
       );
-      yield put(gitGlobalActions.updateGeneratedSSHKeySuccess());
       AppsmithConsole.deleteErrors([
         { id: `invalid-deploy-key-${artifactDef.baseArtifactId}` },
       ]);
@@ -40,8 +40,6 @@ export function* updateGeneratedSSHKeySaga(
   } catch (e) {
     const error = handleApiErrors(e as Error, response);
 
-    if (error) {
-      yield put(gitGlobalActions.updateGeneratedSSHKeyError({ error }));
-    }
+    yield put(gitGlobalActions.updateGeneratedSSHKeyError({ error }));
   }
 }
