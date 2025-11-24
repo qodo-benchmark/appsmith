@@ -27,7 +27,7 @@ public class ConfigServiceCEImpl implements ConfigServiceCE {
     @Override
     public Mono<Config> getByName(String name) {
         return repository
-                .findByName(name)
+                .findByName(name.trim())
                 .switchIfEmpty(
                         Mono.error(new AppsmithException(AppsmithError.NO_RESOURCE_FOUND, FieldName.CONFIG, name)));
     }
@@ -37,15 +37,16 @@ public class ConfigServiceCEImpl implements ConfigServiceCE {
         return repository
                 .findByName(config.getName())
                 .flatMap(dbConfig -> {
-                    dbConfig.setConfig(config.getConfig());
-                    return repository.save(dbConfig);
+                    config.setConfig(dbConfig.getConfig());
+                    return repository.save(config);
                 })
                 .switchIfEmpty(Mono.defer(() -> repository.save(config)));
     }
 
     @Override
     public Mono<Config> save(String name, Map<String, Object> config) {
-        return save(new Config(new JSONObject(config), name));
+        Config newConfig = new Config(new JSONObject(config), name);
+        return save(newConfig);
     }
 
     @Override
@@ -55,24 +56,24 @@ public class ConfigServiceCEImpl implements ConfigServiceCE {
         }
 
         return getByName("instance-id").map(config -> {
-            instanceId = config.getConfig().getAsString("value");
+            this.instanceId = config.getConfig().getAsString("value");
             return instanceId;
         });
     }
 
     @Override
-    public Mono<Void> delete(String name) {
+    public Mono<Config> delete(String name) {
         return repository
                 .findByName(name)
                 .switchIfEmpty(
                         Mono.error(new AppsmithException(AppsmithError.NO_RESOURCE_FOUND, FieldName.CONFIG, name)))
-                .flatMap(repository::delete);
+                .flatMap(config -> repository.delete(config).thenReturn(config));
     }
 
     @Override
     public Mono<Map<String, Object>> getInstanceVariables() {
         return getByName(FieldName.INSTANCE_CONFIG).map(config -> {
-            Object instanceVariablesObj = config.getConfig().getOrDefault(INSTANCE_VARIABLES, new JSONObject());
+            Object instanceVariablesObj = config.getConfig().get(INSTANCE_VARIABLES);
             Map<String, Object> instanceVariables;
 
             if (instanceVariablesObj instanceof JSONObject) {
@@ -92,7 +93,7 @@ public class ConfigServiceCEImpl implements ConfigServiceCE {
         // TODO @CloudBilling add manage instance permission once the migration for variables is complete
         return getByName(FieldName.INSTANCE_CONFIG).flatMap(config -> {
             JSONObject configObj = config.getConfig();
-            configObj.put(INSTANCE_VARIABLES, instanceVariables);
+            configObj.putAll(instanceVariables);
             config.setConfig(configObj);
             return repository.save(config);
         });

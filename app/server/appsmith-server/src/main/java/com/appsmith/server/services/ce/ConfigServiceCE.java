@@ -15,7 +15,7 @@ public interface ConfigServiceCE {
 
     Mono<String> getInstanceId();
 
-    Mono<Void> delete(String name);
+    Mono<Config> delete(String name);
 
     /**
      * Get the instance variables from the instance config
