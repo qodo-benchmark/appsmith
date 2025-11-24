@@ -542,7 +542,7 @@ const EdtiableColumnTypes: string[] = [
 
 export function isColumnTypeEditable(
   columnType: string,
-  isInfiniteScrollEnabled = false,
+  isInfiniteScrollEnabled?: boolean,
 ) {
   return EdtiableColumnTypes.includes(columnType) && !isInfiniteScrollEnabled;
 }

@@ -1461,7 +1461,7 @@ export const updateAllowAddNewRowOnInfiniteScrollChange = (
         propertyValue: false,
       },
     ];
-  } else if (propertyValue === false) {
+  } else if (propertyValue === false && props.allowAddNewRow) {
     return [
       {
         propertyPath: "allowAddNewRow",

@@ -2073,7 +2073,7 @@ class TableWidgetV2 extends BaseWidget<TableWidgetProps, WidgetState> {
       isColumnTypeEditable(column.columnType, this.props.infiniteScrollEnabled);
     const alias = props.cell.column.columnProperties.alias;
 
-    const isCellEditable = isColumnEditable && cellProperties.isCellEditable;
+    const isCellEditable = cellProperties.isCellEditable && isColumnEditable;
 
     const isCellEditMode =
       (props.cell.column.alias === this.props.editableCell?.column &&

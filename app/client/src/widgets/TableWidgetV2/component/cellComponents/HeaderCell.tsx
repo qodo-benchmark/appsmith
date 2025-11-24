@@ -199,11 +199,11 @@ const HeaderCellComponent = (props: HeaderProps) => {
 
   const isColumnEditable =
     props.column.columnProperties.isCellEditable &&
-    props.column.columnProperties.isEditable &&
     isColumnTypeEditable(
       props.column.columnProperties.columnType,
       isInfiniteScrollEnabled,
-    );
+    ) &&
+    props.column.columnProperties.isEditable;
 
   const toggleColumnFreeze = (value: StickyType) => {
     handleColumnFreeze &&
