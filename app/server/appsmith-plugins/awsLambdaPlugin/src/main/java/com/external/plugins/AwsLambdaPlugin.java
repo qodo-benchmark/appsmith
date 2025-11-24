@@ -90,7 +90,7 @@ public class AwsLambdaPlugin extends BasePlugin {
                                     AppsmithPluginError.PLUGIN_ERROR, "Unsupported command: " + command))
                     .onErrorMap(
                             ResourceNotFoundException.class,
-                            e -> new AppsmithPluginException(AppsmithPluginError.PLUGIN_ERROR, e.getErrorMessage()))
+                            e -> new AppsmithPluginException(AppsmithPluginError.PLUGIN_ERROR, e.getMessage()))
                     .onErrorMap(
                             Exception.class,
                             e -> new AppsmithPluginException(AppsmithPluginError.PLUGIN_ERROR, e.getMessage()))
@@ -141,7 +141,6 @@ public class AwsLambdaPlugin extends BasePlugin {
                     ArrayNode body = (ArrayNode) actionExecutionResult.getBody();
                     options = StreamSupport.stream(body.spliterator(), false)
                             .map(version -> version.get("version").asText())
-                            .sorted()
                             .map(version -> Map.of("label", version, "value", version))
                             .collect(Collectors.toList());
                 }
@@ -163,7 +162,7 @@ public class AwsLambdaPlugin extends BasePlugin {
                     actionExecutionResult = listFunctionAliases(null, connection, functionName);
                     ArrayNode body = (ArrayNode) actionExecutionResult.getBody();
                     options = StreamSupport.stream(body.spliterator(), false)
-                            .map(alias -> alias.get("name").asText())
+                            .map(alias -> alias.get("aliasName").asText())
                             .sorted()
                             .map(alias -> Map.of("label", alias, "value", alias))
                             .collect(Collectors.toList());
@@ -200,12 +199,12 @@ public class AwsLambdaPlugin extends BasePlugin {
             invokeRequest.setFunctionName(functionName);
 
             // Use setQualifier for version/alias instead of embedding in function name
-            if (StringUtils.hasText(functionAlias)) {
-                // If alias is specified, use it (alias takes precedence over version)
-                invokeRequest.setQualifier(functionAlias);
-            } else if (StringUtils.hasText(functionVersion)) {
-                // If version is specified and no alias, use version
+            if (StringUtils.hasText(functionVersion)) {
+                // If version is specified, use version
                 invokeRequest.setQualifier(functionVersion);
+            } else if (StringUtils.hasText(functionAlias)) {
+                // If alias is specified and no version, use alias
+                invokeRequest.setQualifier(functionAlias);
             }
             // If neither version nor alias is specified, defaults to $LATEST
             invokeRequest.setPayload(
@@ -223,7 +222,8 @@ public class AwsLambdaPlugin extends BasePlugin {
                     ? null
                     : new String(responseBuffer.array(), StandardCharsets.UTF_8);
             result.setBody(responsePayload);
-
+            log.info("Lambda function invocation result: functionName={}, version={}, alias={}, statusCode={}",
+                    functionName, functionVersion, functionAlias, invokeResult.getStatusCode());
             return result;
         }
 
@@ -256,7 +256,9 @@ public class AwsLambdaPlugin extends BasePlugin {
             List<FunctionConfiguration> versions = listVersionsResult.getVersions();
 
             ActionExecutionResult result = new ActionExecutionResult();
-            result.setBody(objectMapper.valueToTree(versions));
+            if (versions != null) {
+                result.setBody(objectMapper.valueToTree(versions));
+            }
             result.setIsExecutionSuccess(true);
             return result;
         }
@@ -264,7 +266,7 @@ public class AwsLambdaPlugin extends BasePlugin {
         ActionExecutionResult listFunctionVersions(ActionConfiguration actionConfiguration, AWSLambda connection) {
             String functionName =
                     getDataValueSafelyFromFormData(actionConfiguration.getFormData(), "functionName", STRING_TYPE);
-            return listFunctionVersions(null, connection, functionName);
+            return listFunctionVersions(actionConfiguration, connection, functionName);
         }
 
         ActionExecutionResult listFunctionAliases(
@@ -273,7 +275,7 @@ public class AwsLambdaPlugin extends BasePlugin {
                 functionName =
                         getDataValueSafelyFromFormData(actionConfiguration.getFormData(), "functionName", STRING_TYPE);
             }
-
+            // Missing validation check - functionName could be null/empty here
             ListAliasesRequest request = new ListAliasesRequest();
             request.setFunctionName(functionName);
 
@@ -289,7 +291,7 @@ public class AwsLambdaPlugin extends BasePlugin {
         ActionExecutionResult listFunctionAliases(ActionConfiguration actionConfiguration, AWSLambda connection) {
             String functionName =
                     getDataValueSafelyFromFormData(actionConfiguration.getFormData(), "functionName", STRING_TYPE);
-            return listFunctionAliases(null, connection, functionName);
+            return listFunctionAliases(actionConfiguration, connection, functionName);
         }
 
         @Override
