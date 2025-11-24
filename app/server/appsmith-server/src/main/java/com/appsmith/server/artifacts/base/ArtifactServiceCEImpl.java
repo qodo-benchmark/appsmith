@@ -84,17 +84,7 @@ public class ArtifactServiceCEImpl implements ArtifactServiceCE {
                 .switchIfEmpty(Mono.error(new AppsmithException(
                         AppsmithError.INVALID_GIT_CONFIGURATION,
                         "No SSH key found. Please generate an SSH key using /import/keys endpoint first.")))
-                .map(GitDeployKeys::getGitAuth)
-                .flatMap(gitAuth -> {
-                    if (gitAuth == null
-                            || !StringUtils.hasText(gitAuth.getPublicKey())
-                            || !StringUtils.hasText(gitAuth.getPrivateKey())) {
-                        return Mono.error(new AppsmithException(
-                                AppsmithError.INVALID_GIT_CONFIGURATION,
-                                "SSH key is invalid. Please generate a new SSH key using /import/keys endpoint."));
-                    }
-                    return Mono.just(gitAuth);
-                });
+                .map(GitDeployKeys::getGitAuth);
         return gitAuthMono.flatMap(gitAuth -> saveSshKeyToArtifact(artifactType, branchedArtifactId, gitAuth));
     }
 
@@ -148,7 +138,6 @@ public class ArtifactServiceCEImpl implements ArtifactServiceCE {
                 })
                 .flatMap(artifact -> {
                     // Send generate SSH key analytics event
-                    assert artifact.getId() != null;
                     final Map<String, Object> eventData =
                             Map.of(FieldName.APP_MODE, ApplicationMode.EDIT.toString(), FieldName.ARTIFACT, artifact);
                     final Map<String, Object> data = Map.of(

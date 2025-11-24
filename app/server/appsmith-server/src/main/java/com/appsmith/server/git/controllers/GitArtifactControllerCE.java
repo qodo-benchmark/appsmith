@@ -128,7 +128,7 @@ public class GitArtifactControllerCE {
     @PostMapping("/{artifactId}/ssh-keypair")
     public Mono<ResponseDTO<? extends Artifact>> saveSshKeyPair(
             @PathVariable String artifactId, @RequestParam ArtifactType artifactType) {
-        log.info("Saving SSH key pair for artifact: {}, type: {}", artifactId, artifactType);
+        log.debug("Saving SSH key pair for artifact: {}, type: {}", artifactId, artifactType);
         return artifactService
                 .saveSshKeyPair(artifactType, artifactId)
                 .map(result -> new ResponseDTO<>(HttpStatus.CREATED, result));

@@ -772,8 +772,7 @@ public class GitRouteAspect {
         log.debug(
                 "Checking if error is due to invalid SSH key (in-memory Git). Error type: {}, Message: {}",
                 throwable.getClass().getName(),
-                throwable.getMessage(),
-                throwable);
+                throwable.getMessage());
 
         Throwable t = throwable;
         while (t != null) {

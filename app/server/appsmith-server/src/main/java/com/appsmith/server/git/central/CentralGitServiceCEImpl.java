@@ -144,8 +144,7 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
         log.debug(
                 "Checking if error is due to invalid SSH key. Error type: {}, Message: {}",
                 throwable.getClass().getName(),
-                throwable.getMessage(),
-                throwable);
+                throwable.getMessage());
 
         // Inspect the causal chain and messages to distinguish SSH auth errors from network/connectivity issues
         Throwable t = throwable;
@@ -1127,9 +1126,12 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                     } else if (error instanceof ClassCastException) {
                                         // To catch TransportHttp cast error in case HTTP URL is passed
                                         // instead of SSH URL
-                                        if (error.getMessage().contains("TransportHttp")) {
+                                        if (error.getMessage() != null && error.getMessage().contains("TransportHttp")) {
                                             appsmithException =
                                                     new AppsmithException(AppsmithError.INVALID_GIT_SSH_URL);
+                                        } else {
+                                            appsmithException = new AppsmithException(
+                                                    AppsmithError.GIT_GENERIC_ERROR, error.getMessage());
                                         }
                                     } else {
                                         appsmithException = new AppsmithException(
@@ -1753,7 +1755,7 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                 .fetchRemoteReferences(
                                         jsonTransformationDTO, fetchRemoteDTO, baseGitMetadata.getGitAuth())
                                 .onErrorResume(error -> {
-                                    log.error(
+                                    log.info(
                                             "Error while fetching remote references for artifact: {}, branch: {}",
                                             baseArtifactId,
                                             finalBranchName,
