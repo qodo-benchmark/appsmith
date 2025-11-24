@@ -101,7 +101,7 @@ export default abstract class AppEngine {
     // For static URLs, look up page by staticPageSlug using uniqueSlug
     const isStaticPageUrl = staticApplicationSlug && staticPageSlug;
     const page = isStaticPageUrl
-      ? pages.data?.pages?.find((page) => page.uniqueSlug === staticPageSlug)
+      ? pages.data?.pages?.find((page) => page.slug === staticPageSlug)
       : pages.data?.pages?.find((page) => page.baseId === basePageId);
     const apiCalls: boolean = yield failFastApiCalls(
       [

@@ -44,8 +44,8 @@ const MenuItem = ({ navigationSetting, page, query }: MenuItemProps) => {
     );
 
     if (isStaticUrl) {
-      // For static URLs, check if the staticPageSlug matches the page's uniqueSlug
-      return !!(page.uniqueSlug && page.uniqueSlug === params.staticPageSlug);
+      // For static URLs, check if the staticPageSlug matches the page's slug
+      return !!(page.slug && page.slug === params.staticPageSlug);
     } else {
       // For regular URLs, fall back to the older logic using indexOf
       return location.pathname.indexOf(page.pageId) > -1;
@@ -53,7 +53,7 @@ const MenuItem = ({ navigationSetting, page, query }: MenuItemProps) => {
   }, [
     params.staticApplicationSlug,
     params.staticPageSlug,
-    page.uniqueSlug,
+    page.slug,
     page.pageId,
     location.pathname,
   ]);

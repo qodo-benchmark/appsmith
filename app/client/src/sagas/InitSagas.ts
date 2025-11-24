@@ -380,12 +380,6 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
       rootSpan,
     );
 
-    yield call(
-      executeActionDuringUserDetailsInitialisation,
-      ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
-      action.payload.shouldInitialiseUserDetails,
-    );
-
     if (!isStaticPageUrl) {
       // Defer the load actions until after page states are stabilized
       yield call(engine.loadAppURL, {
@@ -394,6 +388,12 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
         rootSpan,
       });
     }
+
+    yield call(
+      executeActionDuringUserDetailsInitialisation,
+      ReduxActionTypes.END_CONSOLIDATED_PAGE_LOAD,
+      action.payload.shouldInitialiseUserDetails,
+    );
 
     yield call(
       engine.loadAppEntities,

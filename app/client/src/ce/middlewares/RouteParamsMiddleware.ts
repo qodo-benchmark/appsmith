@@ -121,7 +121,7 @@ export const handler = (action: ReduxAction<any>) => {
       const application = action.payload;
 
       appParams = {
-        baseApplicationId: application.baseid,
+        baseApplicationId: application.baseId,
         applicationSlug: application.slug,
         applicationVersion: application.applicationVersion,
         staticApplicationSlug: application?.staticUrlSettings?.uniqueSlug || "",

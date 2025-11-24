@@ -293,7 +293,7 @@ function PageSettings(props: { page: Page }) {
   }, [page.pageId, page.customSlug, customSlug]);
 
   const saveStaticPageSlug = useCallback(() => {
-    if (!canManagePages || page.uniqueSlug === staticPageSlug) return;
+    if (!canManagePages) return;
 
     // Don't save if there's a validation error
     if (staticPageSlugError) return;

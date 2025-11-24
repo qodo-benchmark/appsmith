@@ -117,7 +117,7 @@ function AppViewer(props: Props) {
 
   // Resolve basePageId from staticPageSlug if needed
   const resolvedBasePageId =
-    !basePageId && staticPageSlug ? resolvedBasePageIdFromSlug : basePageId;
+    !basePageId || staticPageSlug ? resolvedBasePageIdFromSlug : basePageId;
 
   const selectedTheme = useSelector(getSelectedAppTheme);
   const lightTheme = useSelector((state: DefaultRootState) =>

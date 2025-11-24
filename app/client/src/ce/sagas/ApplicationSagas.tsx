@@ -1211,12 +1211,6 @@ export function* persistAppSlugSaga(
     const isValidResponse: boolean = yield validateResponse(response);
 
     if (isValidResponse) {
-      // Fetch the application again to get updated data
-      yield call(fetchAppAndPagesSaga, {
-        type: ReduxActionTypes.FETCH_APPLICATION_INIT,
-        payload: { applicationId, mode: APP_MODE.EDIT },
-      });
-
       yield put({
         type: ReduxActionTypes.PERSIST_APP_SLUG_SUCCESS,
         payload: {
@@ -1228,6 +1222,12 @@ export function* persistAppSlugSaga(
       if (onSuccess) {
         onSuccess();
       }
+
+      // Fetch the application again to get updated data
+      yield call(fetchAppAndPagesSaga, {
+        type: ReduxActionTypes.FETCH_APPLICATION_INIT,
+        payload: { applicationId, mode: APP_MODE.EDIT },
+      });
     }
   } catch (error) {
     yield put({

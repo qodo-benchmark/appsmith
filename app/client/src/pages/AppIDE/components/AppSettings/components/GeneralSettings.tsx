@@ -239,8 +239,6 @@ function GeneralSettings() {
           // Dispatch validation action instead of persisting
           dispatch(validateAppSlug(normalizedValue));
         }
-      } else {
-        setIsClientSideSlugValid(true);
       }
 
       setApplicationSlug(normalizedValue);

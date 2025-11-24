@@ -51,12 +51,12 @@ export const getUrlPreview = (
   // when static URL is enabled
   if (isStaticUrlEnabled) {
     // Determine the page slug to use: newStaticPageSlug if user has typed something, otherwise currentPageSlug
-    const pageSlugToUse = newStaticPageSlug || currentPageSlug;
+    const pageSlugToUse = newStaticPageSlug || newPageName;
 
     // Generate static URL preview using application uniqueSlug and page slug
     relativePath = urlBuilder.getStaticUrlPathPreviewWithSlugs(
       applicationUniqueSlug,
-      pageSlugToUse || newPageName,
+      pageSlugToUse || currentPageSlug,
     );
 
     return {
