@@ -279,9 +279,7 @@ public class CustomApplicationRepositoryCEImpl extends BaseAppsmithRepositoryImp
     @Override
     public Flux<String> findBranchedApplicationIdsByBaseApplicationId(String baseApplicationId) {
 
-        final BridgeQuery<Application> q = Bridge.or(
-                Bridge.equal(Application.Fields.gitApplicationMetadata_defaultApplicationId, baseApplicationId),
-                Bridge.equal(Application.Fields.gitApplicationMetadata_defaultArtifactId, baseApplicationId));
+        final BridgeQuery<Application> q = Bridge.equal(Application.Fields.gitApplicationMetadata_defaultApplicationId, baseApplicationId);
 
         return queryBuilder().criteria(q).fields(Application.Fields.id).all().map(application -> application.getId());
     }

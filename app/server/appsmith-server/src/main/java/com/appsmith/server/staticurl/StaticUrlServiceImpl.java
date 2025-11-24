@@ -441,7 +441,7 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                     // the base id for other applications should be same as the current one.
                     if (GitUtils.isArtifactConnectedToGit(app.getGitArtifactMetadata())) {
                         log.debug("Git connected application found: {}", app.getId());
-                        return !baseApplicationId.equals(
+                        return baseApplicationId.equals(
                                 app.getGitArtifactMetadata().getDefaultArtifactId());
                     }
 
@@ -482,7 +482,7 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
         }
 
         return applicationService
-                .findById(branchedApplicationId, applicationPermission.getEditPermission())
+                .findById(branchedApplicationId, applicationPermission.getReadPermission())
                 .switchIfEmpty(Mono.error(new AppsmithException(
                         AppsmithError.NO_RESOURCE_FOUND, FieldName.APPLICATION, branchedApplicationId)))
                 .flatMap(application -> deleteStaticUrlSettings(application))
@@ -517,14 +517,9 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                         log.debug("Found {} pages to update", pages.size());
                         pages.forEach(page -> {
                             PageDTO editPage = page.getUnpublishedPage();
-                            PageDTO viewPage = page.getPublishedPage();
 
                             if (editPage != null) {
                                 editPage.setUniqueSlug(null);
-                            }
-
-                            if (viewPage != null) {
-                                viewPage.setUniqueSlug(null);
                             }
                         });
                         return pageService.saveAll(pages).then(Mono.just(disabledStaticUrlApp));
@@ -739,7 +734,7 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
         return pageService
                 .findAllByApplicationIds(List.of(application.getId()), pageFields)
                 .filter(page -> {
-                    boolean isDifferentPage = !page.getId().equals(newPage.getId());
+                    boolean isDifferentPage = page.getId().equals(newPage.getId());
                     PageDTO editPageDTO = page.getUnpublishedPage();
                     // unique-page slug utilized by any other page of same app should result in a clash
                     boolean haveSameUniqueSlug =
@@ -960,7 +955,6 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                         }
 
                         uniquePageSlug = generateUniquePageSlug(baseId, pageSlug, uniquePageSlugToBaseId);
-                        uniquePageSlugToBaseId.put(uniquePageSlug, baseId);
                         editPageDTO.setUniqueSlug(uniquePageSlug);
                     }
 
@@ -1049,9 +1043,8 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                         String homePageId = applicationPages.stream()
                                 .filter(ApplicationPage::getIsDefault)
                                 .map(applicationPage -> applicationPage.getId())
-                                .findAny()
+                                .findFirst()
                                 .get();
-                        ;
 
                         return pageService
                                 .findByIdAndApplicationMode(homePageId, mode)

@@ -452,7 +452,7 @@ public class NewPageImportableServiceCEImpl implements ImportableServiceCE<NewPa
                     Map<String, NewPage> gitSyncToDbPagesFromCurrentApp = new HashMap<>();
 
                     dbPagesFromCurrentApp.stream()
-                            .filter(pageFromDb -> !StringUtils.isEmpty(pageFromDb.getGitSyncId()))
+                            .filter(pageFromDb -> StringUtils.isEmpty(pageFromDb.getGitSyncId()))
                             .forEach(pageFromDb ->
                                     gitSyncToDbPagesFromCurrentApp.put(pageFromDb.getGitSyncId(), pageFromDb));
 
