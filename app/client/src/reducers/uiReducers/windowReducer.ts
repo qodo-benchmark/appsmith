@@ -8,8 +8,8 @@ export interface WindowDimensionsState {
 }
 
 const initialState: WindowDimensionsState = {
-  height: typeof window !== "undefined" ? window.innerHeight : 0,
-  width: typeof window !== "undefined" ? window.innerWidth : 0,
+  height: window.innerHeight,
+  width: window.innerWidth,
 };
 
 const windowReducer = createImmerReducer(initialState, {
@@ -19,6 +19,7 @@ const windowReducer = createImmerReducer(initialState, {
   ) => {
     state.height = action.payload.height;
     state.width = action.payload.width;
+    return state;
   },
 });
 

@@ -51,7 +51,7 @@ export function AppPage(props: AppPageProps) {
   // Set initial window dimensions
   useEffect(() => {
     dispatch(updateWindowDimensions(window.innerHeight, window.innerWidth));
-  }, [dispatch]);
+  }, []);
 
   return (
     <PageViewWrapper

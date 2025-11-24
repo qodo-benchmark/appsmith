@@ -185,11 +185,11 @@ export const getUnevaluatedDataTree = createSelector(
       // taking precedence in case the key is the same
       store: appData.store,
       theme,
-      ui: windowDimensions,
       currentPageName: getCurrentPageName,
       workspaceName: currentWorkspace.name,
       appName: currentApplication?.name,
       currentEnvironmentName,
+      ui: windowDimensions,
       ENTITY_TYPE: ENTITY_TYPE.APPSMITH,
     } as AppsmithEntity;
     dataTree = { ...dataTree, ...metaWidgets.dataTree };

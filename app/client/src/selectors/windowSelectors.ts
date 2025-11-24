@@ -8,5 +8,9 @@ export const getWindowDimensions = (state: DefaultRootState) => {
     FEATURE_FLAG.release_window_dimensions_enabled,
   );
 
-  return isWindowDimensionsEnabled ? state.ui.windowDimensions : undefined;
+  if (!isWindowDimensionsEnabled) {
+    return undefined;
+  }
+
+  return state.ui.windowDimensions;
 };

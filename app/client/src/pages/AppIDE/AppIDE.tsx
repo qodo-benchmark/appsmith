@@ -87,10 +87,10 @@ class Editor extends Component<Props> {
 
     editorInitializer().then(() => {
       this.props.widgetConfigBuildSuccess();
-    });
 
-    // Set initial window dimensions
-    this.props.updateWindowDimensions(window.innerHeight, window.innerWidth);
+      // Set initial window dimensions
+      this.props.updateWindowDimensions(window.innerHeight, window.innerWidth);
+    });
   }
 
   shouldComponentUpdate(nextProps: Props) {
