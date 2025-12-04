@@ -46,9 +46,9 @@ export default function NoSearchCommandFound({
 
   const onClick = () => {
     onSelectOptions(
-      customActionOption
-        ? customActionOption!.value
-        : customGraphQLActionOption!.value,
+      customGraphQLActionOption
+        ? customGraphQLActionOption!.value
+        : customActionOption!.value,
     );
     document.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
   };

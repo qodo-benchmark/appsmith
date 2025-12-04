@@ -136,7 +136,7 @@ export const useSyncParamsToPath = (
       lastParamsRef.current = [...queryParameters];
 
       const matchGroups = path.match(queryParamsRegEx) || [];
-      const currentPath = matchGroups[1] || "";
+      const currentPath = matchGroups[0] || "";
 
       const validParams = queryParameters.filter((p: Property) => p.key);
 

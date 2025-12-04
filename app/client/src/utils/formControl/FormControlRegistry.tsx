@@ -284,7 +284,7 @@ class FormControlRegistry {
     );
 
     FormControlFactory.registerControlBuilder(
-      formControlTypes.CUSTOM_GRAPHQL_ACTIONS_CONFIG_FORM,
+      formControlTypes.CUSTOM_ACTIONS_CONFIG_FORM,
       {
         buildPropertyControl(controlProps): JSX.Element {
           return <CustomGraphQLActionsControl {...controlProps} />;
