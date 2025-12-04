@@ -93,6 +93,7 @@ public class ArtifactServiceCEImpl implements ArtifactServiceCE {
                                 AppsmithError.INVALID_GIT_CONFIGURATION,
                                 "SSH key is invalid. Please generate a new SSH key using /import/keys endpoint."));
                     }
+                    gitAuth.setRegeneratedKey(true);
                     return Mono.just(gitAuth);
                 });
         return gitAuthMono.flatMap(gitAuth -> saveSshKeyToArtifact(artifactType, branchedArtifactId, gitAuth));
@@ -137,7 +138,7 @@ public class ArtifactServiceCEImpl implements ArtifactServiceCE {
                     }
                     gitAuth.setRegeneratedKey(true);
                     return artifactBasedService
-                            .findById(gitData.getDefaultArtifactId(), artifactPermission.getEditPermission())
+                            .findById(branchedArtifactId, artifactPermission.getEditPermission())
                             .flatMap(baseArtifact -> {
                                 GitArtifactMetadata gitArtifactMetadata = baseArtifact.getGitArtifactMetadata();
                                 gitArtifactMetadata.setDefaultApplicationId(baseArtifact.getId());

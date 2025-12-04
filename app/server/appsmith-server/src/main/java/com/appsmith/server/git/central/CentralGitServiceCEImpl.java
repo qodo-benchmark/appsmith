@@ -1763,15 +1763,8 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                     if (error instanceof AppsmithException e) {
                                         appsmithException = e;
                                     } else if (error instanceof TransportException) {
-                                        if (isInvalidSshKeyError(error)) {
-                                            appsmithException =
-                                                    new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
-                                        } else {
-                                            appsmithException = new AppsmithException(
-                                                    AppsmithError.GIT_ACTION_FAILED,
-                                                    GitCommandConstants.FETCH_REMOTE,
-                                                    error.getMessage());
-                                        }
+                                        appsmithException =
+                                                new AppsmithException(AppsmithError.INVALID_GIT_SSH_CONFIGURATION);
                                     } else if (error instanceof InvalidRemoteException) {
                                         appsmithException = new AppsmithException(
                                                 AppsmithError.INVALID_GIT_CONFIGURATION, error.getMessage());
@@ -2102,9 +2095,7 @@ public class CentralGitServiceCEImpl implements CentralGitServiceCE {
                                 new AppsmithException(AppsmithError.GIT_ACTION_FAILED, "fetch", throwable.getMessage());
                     }
 
-                    return gitRedisUtils
-                            .releaseFileLock(artifactType, baseArtifactId, isFileLock)
-                            .then(Mono.error(appsmithException));
+                    return Mono.error(appsmithException);
                 })
                 .elapsed()
                 .zipWith(currUserMono)
