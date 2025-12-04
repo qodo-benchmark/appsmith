@@ -128,6 +128,10 @@ describe("Static URL - Slug Persistence", { tags: ["@tag.Settings"] }, () => {
         // Reload the page
         _.agHelper.CypressReload();
 
+        // Navigate to General Settings
+        _.appSettings.OpenAppSettings();
+        _.appSettings.GoToGeneralSettings();
+
         // Verify the slug persists after reload
         _.agHelper.AssertElementVisibility(
           AdminsSettings.generalSettingsStaticAppSlug,

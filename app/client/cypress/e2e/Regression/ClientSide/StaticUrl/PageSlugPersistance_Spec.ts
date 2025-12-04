@@ -148,6 +148,9 @@ describe(
             modifiedPageSlug,
           );
 
+          // Blur the input field to trigger auto-persistence (no confirmation modal)
+          cy.get(AdminsSettings.pageSettingsStaticPageSlug).blur();
+
           // Verify the "Available" message appears
           _.agHelper.AssertContains("Available", "be.visible");
 
@@ -156,9 +159,6 @@ describe(
             `/app/${applicationSlug}/${modifiedPageSlug}`,
             "be.visible",
           );
-
-          // Blur the input field to trigger auto-persistence (no confirmation modal)
-          cy.get(AdminsSettings.pageSettingsStaticPageSlug).blur();
 
           // Verify "Deploy app to apply this slug" message appears
           _.agHelper.AssertContains(
@@ -285,7 +285,7 @@ describe(
       _.agHelper.AssertContains("This is page1", "be.visible");
 
       // Navigate to Page2
-      cy.visit(`/app/${applicationSlug}/${page2Slug}`, { timeout: 10000 });
+      cy.visit(`/app/${applicationSlug}/${page1Slug}`, { timeout: 10000 });
 
       // Validate the URL contains the static URL route for Page2
       cy.url().should("include", `/app/${applicationSlug}/${page2Slug}`);

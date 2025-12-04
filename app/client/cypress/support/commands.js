@@ -844,7 +844,7 @@ Cypress.Commands.add("startServerAndRoutes", () => {
   cy.intercept("GET", "/api/v1/applications/*/static-url/*").as(
     "validateAppSlug",
   );
-  cy.intercept("GET", "/api/v1/pages/*/static-url/verify/*").as(
+  cy.intercept("GET", "/api/v1/pages/*/static-url/*").as(
     "validatePageSlug",
   );
   cy.intercept("PATCH", "/api/v1/pages/static-url").as("persistPageSlug");
