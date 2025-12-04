@@ -32,9 +32,9 @@ export default function* initGitForEditorSaga(
     }
 
     if (!!branchName) {
-      if (!skipCurrentBranchUpdate) {
-        updateBranchParam(branchName);
+      updateBranchParam(branchName);
 
+      if (!skipCurrentBranchUpdate) {
         yield put(
           gitArtifactActions.updateCurrentBranch({ artifactDef, branchName }),
         );

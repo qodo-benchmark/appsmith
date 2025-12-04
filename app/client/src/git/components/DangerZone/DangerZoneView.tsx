@@ -106,8 +106,8 @@ function DangerZoneView({
   ]);
 
   const handleOpenGenerateDeployKeyModal = useCallback(() => {
-    toggleSettingsModal(false);
     toggleGenerateSSHKeyModal(true);
+    toggleSettingsModal(false);
   }, [toggleGenerateSSHKeyModal, toggleSettingsModal]);
 
   const showAutoCommit = isManageAutocommitPermitted;

@@ -32,9 +32,6 @@ export function* updateGeneratedSSHKeySaga(
         }),
       );
       yield put(gitGlobalActions.updateGeneratedSSHKeySuccess());
-      AppsmithConsole.deleteErrors([
-        { id: `invalid-deploy-key-${artifactDef.baseArtifactId}` },
-      ]);
       yield put(gitGlobalActions.toggleGenerateSSHKeyModal({ open: false }));
     }
   } catch (e) {

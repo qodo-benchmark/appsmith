@@ -16,8 +16,8 @@ function InvalidKeyWarning() {
   const { toggleSettingsModal } = useSettings();
 
   const handleOpenGenerateDeployKeyModal = useCallback(() => {
-    toggleSettingsModal(false);
     toggleGenerateSSHKeyModal(true);
+    toggleSettingsModal(false);
   }, [toggleGenerateSSHKeyModal, toggleSettingsModal]);
 
   if (fetchStatusError?.code !== GitErrorCodes.INVALID_DEPLOY_KEY) {
