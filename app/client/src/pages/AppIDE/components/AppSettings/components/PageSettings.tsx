@@ -393,12 +393,12 @@ function PageSettings(props: { page: Page }) {
 
     setStaticPageSlugError(errorMessage);
 
+    setStaticPageSlug(normalizedValue);
+
     // If no validation error, call the API to check availability
     if (!errorMessage && normalizedValue && normalizedValue.trim().length > 0) {
       dispatch(validatePageSlug(page.pageId, normalizedValue));
     }
-
-    setStaticPageSlug(normalizedValue);
   };
 
   return (

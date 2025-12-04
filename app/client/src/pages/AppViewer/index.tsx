@@ -156,7 +156,7 @@ function AppViewer(props: Props) {
   useEffect(() => {
     const prevBranch = prevValues?.branch;
     const prevLocation = prevValues?.location;
-    const prevPageBaseId = prevValues?.resolvedBasePageId;
+    const prevPageBaseId = prevValues?.basePageId;
     let isBranchUpdated = false;
 
     if (prevBranch && prevLocation) {

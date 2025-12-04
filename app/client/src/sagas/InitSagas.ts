@@ -386,14 +386,12 @@ export function* startAppEngine(action: ReduxAction<AppEnginePayload>) {
       action.payload.shouldInitialiseUserDetails,
     );
 
-    if (!isStaticPageUrl) {
-      // Defer the load actions until after page states are stabilized
-      yield call(engine.loadAppURL, {
-        basePageId: toLoadBasePageId,
-        basePageIdInUrl: action.payload.basePageId,
-        rootSpan,
-      });
-    }
+    // Defer the load actions until after page states are stabilized
+    yield call(engine.loadAppURL, {
+      basePageId: toLoadBasePageId,
+      basePageIdInUrl: action.payload.basePageId,
+      rootSpan,
+    });
 
     yield call(
       engine.loadAppEntities,

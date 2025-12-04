@@ -180,7 +180,7 @@ export class URLBuilder {
     // If staticApplicationSlug is present and mode is PUBLISHED, use staticPageSlug (or fallback to pageSlug)
     // Otherwise, use the regular pageSlug for non-static URLs
     const staticPageSlug =
-      mode === APP_MODE.PUBLISHED && staticApplicationSlug
+      staticApplicationSlug
         ? currentPageParams.staticPageSlug ||
           currentPageParams.pageSlug ||
           PLACEHOLDER_PAGE_SLUG
