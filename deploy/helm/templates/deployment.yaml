@@ -2,8 +2,8 @@
 {{- $postgresuser := .Values.postgresql.auth.username }}
 {{- $postgrespass := .Values.postgresql.auth.password }}
 {{- $releaseName := include "appsmith.fullname" . -}}
-{{- $workloadKind := upper (toString .Values.workload.kind) -}}
-{{- $useDeployment := or (eq $workloadKind "DEPLOYMENT") .Values.autoscaling.enabled }}
+{{- $workloadKind := lower (toString .Values.workload.kind) -}}
+{{- $useDeployment := or (eq $workloadKind "deployment") .Values.autoscaling.enabled }}
 apiVersion: apps/v1
 kind: {{ if $useDeployment }}Deployment{{- else }}StatefulSet{{- end }}
 metadata:
@@ -13,16 +13,13 @@ metadata:
     {{- include "appsmith.labels" . | nindent 4 }}
 spec:
   {{- if $useDeployment }}
-  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicas | default 1 }}
-  {{- end }}
   strategy:
     type: {{ .Values.strategyType | default "RollingUpdate" }}
     rollingUpdate:
       maxSurge: {{ dig "maxSurge" 1 $updateStrategy }}
       maxUnavailable: {{ dig "maxUnavailable" "0" $updateStrategy }}
   {{- else }}
-  replicas: 1
   serviceName: {{ include "appsmith.fullname" . }}
   {{- end }}
   selector:
