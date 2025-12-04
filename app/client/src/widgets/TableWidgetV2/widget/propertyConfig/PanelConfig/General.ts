@@ -138,7 +138,7 @@ export default {
         const isDerived = get(props, `${baseProperty}.isDerived`, false);
 
         return (
-          !isColumnTypeEditable(columnType, props.infiniteScrollEnabled) ||
+          !isColumnTypeEditable(columnType) ||
           isDerived
         );
       },

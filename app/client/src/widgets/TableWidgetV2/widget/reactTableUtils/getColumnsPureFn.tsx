@@ -45,14 +45,6 @@ export const getColumnsPureFn: getColumns = (
     // TODO: Fix this the next time the file is edited
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     orderedTableColumns.forEach((column: any) => {
-      // Skip EDIT_ACTIONS columns when infinite scroll is enabled
-      if (
-        infiniteScrollEnabled &&
-        column.columnType === ColumnTypes.EDIT_ACTIONS
-      ) {
-        return;
-      }
-
       const isHidden = !column.isVisible;
 
       const columnData = {

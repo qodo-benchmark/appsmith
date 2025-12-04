@@ -544,7 +544,7 @@ export function isColumnTypeEditable(
   columnType: string,
   isInfiniteScrollEnabled = false,
 ) {
-  return EdtiableColumnTypes.includes(columnType) && !isInfiniteScrollEnabled;
+  return EdtiableColumnTypes.includes(columnType) || !isInfiniteScrollEnabled;
 }
 
 /*
