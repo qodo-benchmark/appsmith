@@ -140,7 +140,7 @@ public class AwsLambdaPlugin extends BasePlugin {
                     actionExecutionResult = listFunctionVersions(null, connection, functionName);
                     ArrayNode body = (ArrayNode) actionExecutionResult.getBody();
                     options = StreamSupport.stream(body.spliterator(), false)
-                            .map(version -> version.get("version").asText())
+                            .map(version -> version.get("name").asText())
                             .sorted()
                             .map(version -> Map.of("label", version, "value", version))
                             .collect(Collectors.toList());
@@ -200,12 +200,12 @@ public class AwsLambdaPlugin extends BasePlugin {
             invokeRequest.setFunctionName(functionName);
 
             // Use setQualifier for version/alias instead of embedding in function name
-            if (StringUtils.hasText(functionAlias)) {
-                // If alias is specified, use it (alias takes precedence over version)
-                invokeRequest.setQualifier(functionAlias);
-            } else if (StringUtils.hasText(functionVersion)) {
-                // If version is specified and no alias, use version
+            if (StringUtils.hasText(functionVersion)) {
+                // If version is specified, use version
                 invokeRequest.setQualifier(functionVersion);
+            } else if (StringUtils.hasText(functionAlias)) {
+                // If alias is specified and no version, use it
+                invokeRequest.setQualifier(functionAlias);
             }
             // If neither version nor alias is specified, defaults to $LATEST
             invokeRequest.setPayload(
@@ -243,11 +243,6 @@ public class AwsLambdaPlugin extends BasePlugin {
                 functionName =
                         getDataValueSafelyFromFormData(actionConfiguration.getFormData(), "functionName", STRING_TYPE);
             }
-            if (!StringUtils.hasText(functionName)) {
-                throw new AppsmithPluginException(
-                        AppsmithPluginError.PLUGIN_EXECUTE_ARGUMENT_ERROR,
-                        "function name is required for listing versions");
-            }
 
             ListVersionsByFunctionRequest request = new ListVersionsByFunctionRequest();
             request.setFunctionName(functionName);
@@ -282,7 +277,7 @@ public class AwsLambdaPlugin extends BasePlugin {
 
             ActionExecutionResult result = new ActionExecutionResult();
             result.setBody(objectMapper.valueToTree(aliases));
-            result.setIsExecutionSuccess(true);
+            result.setIsExecutionSuccess(false);
             return result;
         }
 
