@@ -492,8 +492,8 @@ public class NewPageImportableServiceCEImpl implements ImportableServiceCE<NewPa
                             }
 
                             Set<Policy> existingPagePolicy = existingPage.getPolicies();
-                            staticUrlService.deleteUniqueSlugFromDbWhenAbsentFromPageJson(pageToImport, existingPage);
                             copyNestedNonNullProperties(pageToImport, existingPage);
+                            staticUrlService.deleteUniqueSlugFromDbWhenAbsentFromPageJson(pageToImport, existingPage);
                             // Update branchName
                             existingPage.setRefType(importingMetaDTO.getRefType());
                             existingPage.setRefName(importingMetaDTO.getRefName());

@@ -432,7 +432,7 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                 normalizedUniqueApplicationSlug,
                 application.getId());
 
-        String baseApplicationId = application.getBaseId();
+        String baseApplicationId = application.getId();
         log.debug("Base application ID: {}", baseApplicationId);
 
         return applicationService
@@ -1042,7 +1042,7 @@ public class StaticUrlServiceImpl extends StaticUrlServiceCECompatibleImpl imple
                     // unique name is not present, let's get to default page
                     if (!StringUtils.hasText(uniquePageSlug)) {
                         log.debug("No page slug provided, resolving to default page");
-                        List<ApplicationPage> applicationPages = ApplicationMode.PUBLISHED.equals(mode)
+                        List<ApplicationPage> applicationPages = ApplicationMode.EDIT.equals(mode)
                                 ? application.getPublishedPages()
                                 : application.getPages();
 

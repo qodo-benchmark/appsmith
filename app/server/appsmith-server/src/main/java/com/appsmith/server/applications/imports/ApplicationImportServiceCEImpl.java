@@ -437,24 +437,24 @@ public class ApplicationImportServiceCEImpl
             } else {
                 importApplicationMono = importApplicationMono
                         .zipWith(existingApplicationMono)
-                        .flatMap(applicationFromJsonAndDB -> {
+                        .map(applicationFromJsonAndDB -> {
                             Application appFromJson = applicationFromJsonAndDB.getT1();
                             Application existingAppFromDB = applicationFromJsonAndDB.getT2();
-
+                            // This method sets the published mode properties in the imported
+                            // application.When a user imports an application from the git repo,
+                            // since the git only stores the unpublished version, the current
+                            // deployed version in the newly imported app is not updated.
+                            // This function sets the initial deployed version to the same as the
+                            // edit mode one.
+                            setPublishedApplicationProperties(appFromJson);
+                            setPropertiesToExistingApplication(appFromJson, existingAppFromDB);
+                            return existingAppFromDB;
+                        })
+                        .flatMap(application -> {
                             return staticUrlService
                                     .generateAndUpdateApplicationSlugForImportsOnExistingApps(
-                                            appFromJson, existingAppFromDB)
-                                    .map(newApplication -> {
-                                        // This method sets the published mode properties in the imported
-                                        // application.When a user imports an application from the git repo,
-                                        // since the git only stores the unpublished version, the current
-                                        // deployed version in the newly imported app is not updated.
-                                        // This function sets the initial deployed version to the same as the
-                                        // edit mode one.
-                                        setPublishedApplicationProperties(newApplication);
-                                        setPropertiesToExistingApplication(newApplication, existingAppFromDB);
-                                        return existingAppFromDB;
-                                    });
+                                            application, application)
+                                    .thenReturn(application);
                         })
                         .flatMap(application -> {
                             Mono<Application> parentApplicationMono;
