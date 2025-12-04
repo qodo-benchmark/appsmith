@@ -107,9 +107,9 @@ public class NewActionRefactoringServiceCEImpl implements EntityRefactoringServi
             String contextId) {
 
         return evalVersionMono.flatMap(evalVersion -> {
-            // Use thread-safe collections for concurrent access during flatMap processing
-            List<NewAction> actionsToUpdate = Collections.synchronizedList(new ArrayList<>());
-            List<String> updatedActionNames = Collections.synchronizedList(new ArrayList<>());
+            // Collections for tracking actions that need updates
+            List<NewAction> actionsToUpdate = new ArrayList<>();
+            List<String> updatedActionNames = new ArrayList<>();
 
             return Flux.fromIterable(actions)
                     .flatMap(newAction -> {
@@ -130,9 +130,7 @@ public class NewActionRefactoringServiceCEImpl implements EntityRefactoringServi
                                 .map(updates -> {
                                     if (!updates.isEmpty()) {
                                         updatedBindingPaths.addAll(updates);
-                                        if (StringUtils.hasLength(action.getCollectionId())) {
-                                            updatableCollectionIds.add(action.getCollectionId());
-                                        }
+                                        // Collection will be updated separately if needed
                                         actionsToUpdate.add(newAction);
                                         updatedActionNames.add(action.getName());
                                     }

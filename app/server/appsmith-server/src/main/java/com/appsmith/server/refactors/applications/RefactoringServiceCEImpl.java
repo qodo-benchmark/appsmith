@@ -210,8 +210,8 @@ public class RefactoringServiceCEImpl implements RefactoringServiceCE {
         // Use cached applicationId directly - no database call needed!
         if (refactorEntityNameDTO.hasCachedApplicationId()) {
             analyticsProperties.put(FieldName.APPLICATION_ID, refactorEntityNameDTO.getCachedApplicationId());
-            analyticsProperties.put(FieldName.PAGE_ID, refactorEntityNameDTO.getPageId());
         }
+        analyticsProperties.put(FieldName.PAGE_ID, refactorEntityNameDTO.getPageId());
         return Mono.just(analyticsProperties);
     }
 
